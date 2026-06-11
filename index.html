@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AI Next · Faixa Branca · Aula 07</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="deck.css">
+<script src="deck-stage.js"></script>
+</head>
+<body style="margin:0;background:#1A1F27;">
+<template id="__bundler_thumbnail" data-bg-color="#0B0D10">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0B0D10"/>
+    <circle cx="980" cy="160" r="340" fill="#CCFC00" opacity="0.18"/>
+    <g transform="translate(120,210)">
+      <text x="0" y="0" fill="#F5F7F5" font-family="system-ui,sans-serif" font-weight="300" font-size="120">Aula 07</text>
+      <text x="0" y="140" fill="#CCFC00" font-family="system-ui,sans-serif" font-weight="900" font-size="128">Crie imagens</text>
+      <text x="0" y="250" fill="#F5F7F5" font-family="system-ui,sans-serif" font-weight="300" font-size="124">com IA.</text>
+      <text x="0" y="330" fill="#F5F7F5" font-family="system-ui,sans-serif" font-style="italic" font-weight="300" font-size="58" opacity="0.7">AI Next · Matter Academy</text>
+    </g>
+  </svg>
+</template>
+
+<deck-stage width="1920" height="1080">
+
+<!-- 01 · CAPA -->
+<section class="slide ink" data-screen-label="01 Capa">
+  <div class="green-glow" style="right:-220px;top:-120px;width:960px;height:960px;"></div>
+
+  <div class="chrome-top">
+    <div class="brand-lockup" style="gap:32px;">
+      <img src="assets/matter-academy-negative.png" class="logo" alt="Matter Academy" style="height:88px;">
+      <span class="divider" style="height:64px;"></span>
+      <img src="assets/ai-next-negative.png" class="logo" alt="AI Next" style="height:88px;">
+    </div>
+  </div>
+
+  <div class="body between" style="top:200px; bottom:160px;">
+    <div>
+      <div class="eyebrow" style="color:var(--green);">Faixa Branca · Aula 07 / 10</div>
+      <h1 class="hero" style="margin-top:40px; font-size:200px; max-width:14ch;">
+        <em>Crie uma</em><br>
+        <span class="g">imagem</span><br>
+        com <span class="b">IA.</span>
+      </h1>
+    </div>
+  </div>
+</section>
+
+
+<!-- 02 · RECAP — AULA ANTERIOR -->
+<section class="slide" data-screen-label="02 Recap aula anterior">
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta">02 · de onde viemos</span>
+  </div>
+
+  <div class="body" style="display:grid; grid-template-columns: 5fr 7fr; gap:80px; align-items:center; top:180px;">
+    <div>
+      <div class="eyebrow">O que vimos antes</div>
+      <h1 class="title" style="margin-bottom:36px; font-size:104px;">
+        Você já sabe<br>
+        <em>conversar</em> com<br>
+        a <span class="b">IA.</span>
+      </h1>
+      <p class="lead" style="color:var(--slate-500); font-size:26px; max-width:24em;">
+        Na aula anterior dominamos as <b>estratégias de prompt</b>. Hoje aplicamos a mesma precisão para gerar <b>imagens</b>.
+      </p>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:18px;">
+      <div class="card" style="padding:28px 30px; gap:8px;">
+        <div class="eyebrow" style="margin-bottom:6px;">Técnica</div>
+        <h3 class="card-t" style="font-size:26px;">Zero-shot, Few-shot &amp; <em>Chain-of-thought</em></h3>
+      </div>
+      <div class="card" style="padding:28px 30px; gap:8px;">
+        <div class="eyebrow" style="margin-bottom:6px;">Qualidade</div>
+        <h3 class="card-t" style="font-size:26px;">Pedir à IA para se <em>autoavaliar</em></h3>
+      </div>
+      <div class="card" style="padding:28px 30px; gap:8px;">
+        <div class="eyebrow" style="margin-bottom:6px;">Crítico-revisor</div>
+        <h3 class="card-t" style="font-size:26px;">Revisão subjetiva virou <em>processo objetivo</em></h3>
+      </div>
+      <div class="card" style="padding:28px 30px; gap:8px;">
+        <div class="eyebrow" style="margin-bottom:6px;">Fonte &amp; operadores</div>
+        <h3 class="card-t" style="font-size:26px;">Respostas <em>delimitadas</em> e prompts <em>organizados</em></h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 03 · AGENDA -->
+<section class="slide cream" data-screen-label="03 Agenda">
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta">03 · agenda de hoje</span>
+  </div>
+
+  <div class="body" style="top:180px;">
+    <div class="eyebrow">O que vamos ver hoje</div>
+    <h2 class="section" style="max-width:22ch; margin-bottom:48px;">
+      Da descrição à <span class="b">imagem.</span>
+    </h2>
+
+    <div>
+      <div class="agenda-row">
+        <div class="idx active">01</div>
+        <div class="ttl">Como criar imagens com IA <em>a partir de descrições</em></div>
+      </div>
+      <div class="agenda-row">
+        <div class="idx">02</div>
+        <div class="ttl">Clareza, narrativa e <em>seleção do essencial</em> nos prompts</div>
+      </div>
+      <div class="agenda-row">
+        <div class="idx">03</div>
+        <div class="ttl">Linguagem precisa, sensorial e <em>inclusiva</em></div>
+      </div>
+      <div class="agenda-row">
+        <div class="idx">04</div>
+        <div class="ttl">Os <em>6 pilares</em> de um prompt visual</div>
+      </div>
+      <div class="agenda-row">
+        <div class="idx">05</div>
+        <div class="ttl">Desafio prático de <em>criação e avaliação</em> de imagens</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 04 · IMAGEM — O NASCIMENTO DE VÊNUS -->
+<section class="slide ink" data-screen-label="04 Vênus">
+  <img src="images/venus.jpg" alt="O Nascimento de Vênus, de Sandro Botticelli" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+  <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,13,16,0.5) 0%, rgba(11,13,16,0) 24%, rgba(11,13,16,0) 64%, rgba(11,13,16,0.7) 100%);"></div>
+
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy-negative.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next-negative.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta" style="color:rgba(245,247,245,.78);">04 · o que é uma imagem?</span>
+  </div>
+
+  <div style="position:absolute; left:80px; bottom:64px; z-index:2;">
+    <div class="eyebrow" style="color:var(--green);">Arte clássica</div>
+    <div style="font-family:var(--font-display); font-style:italic; font-weight:300; font-size:32px; color:var(--paper); margin-top:6px;">
+      O Nascimento de Vênus · Sandro Botticelli, c. 1485
+    </div>
+  </div>
+</section>
+
+
+<!-- 05 · IMAGEM — A BANANA (COMEDIAN) -->
+<section class="slide cream" data-screen-label="05 Banana">
+  <img src="images/banana.jpg" alt="Banana fixada à parede com fita adesiva" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:var(--slate-50);">
+
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta">05 · o que é uma imagem?</span>
+  </div>
+
+  <div style="position:absolute; left:80px; bottom:64px; z-index:2;">
+    <div class="eyebrow">Arte conceitual</div>
+    <div style="font-family:var(--font-display); font-style:italic; font-weight:300; font-size:32px; color:var(--slate); margin-top:6px;">
+      Comedian · Maurizio Cattelan, 2019
+    </div>
+  </div>
+</section>
+
+
+<!-- 06 · INTENÇÃO CRIATIVA — STATEMENT -->
+<section class="slide" data-screen-label="06 Intenção criativa">
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta">06 · o ponto de partida</span>
+  </div>
+
+  <div class="body center">
+    <div class="eyebrow">O ponto de partida</div>
+    <h2 class="section" style="max-width:24ch; font-size:96px; margin-top:16px;">
+      Por trás de qualquer criação
+      deve existir uma <span class="hl">intenção criativa</span><br>
+      <em>(que é apenas humana).</em>
+    </h2>
+    <p class="lead" style="color:var(--slate-500); margin-top:48px; max-width:34em; font-size:28px;">
+      A ferramenta não inventa o seu propósito. Ela <b>executa</b> a visão que você souber descrever com clareza.
+    </p>
+  </div>
+</section>
+
+
+<!-- 07 · METÁFORA — DESCREVER PARA QUEM NÃO VÊ -->
+<section class="slide cream" data-screen-label="07 Metáfora da audiodescrição">
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta">07 · a metáfora central</span>
+  </div>
+
+  <div class="body" style="top:180px; bottom:88px; display:grid; grid-template-columns: 7fr 5fr; gap:72px; align-items:center;">
+    <div>
+      <div class="eyebrow">A metáfora central</div>
+      <h1 class="title" style="font-size:84px; margin-bottom:32px;">
+        Criar uma imagem com IA é como<br>
+        <em>descrever uma fotografia</em><br>
+        para alguém que <span class="b">não vê.</span>
+      </h1>
+      <p class="lead" style="color:var(--slate-500); font-size:25px; max-width:30em;">
+        Você não tem o luxo da imagem pronta. Só tem <b>palavras</b>, e elas precisam construir a cena inteira.
+      </p>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:16px; width:100%;">
+      <div class="img-well" style="aspect-ratio:3/4; width:100%;">
+        <img src="images/braille.jpg" alt="Mãos lendo um livro em braille">
+      </div>
+      <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.24em; text-transform:uppercase; color:var(--slate-500); font-weight:600;">
+        Leitura em braille · descrever para quem não vê
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 08 · CITAÇÃO JOSÉLIA NEVES -->
+<section class="slide ink" data-screen-label="08 Citação Josélia Neves">
+  <div class="green-glow" style="left:-160px; bottom:-200px; width:820px; height:820px; opacity:0.6;"></div>
+
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy-negative.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next-negative.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta" style="color:rgba(245,247,245,.6);">08 · perspectiva</span>
+  </div>
+
+  <div class="body" style="display:grid; grid-template-columns: 4fr 8fr; gap:80px; align-items:center; top:180px;">
+    <div class="img-well" style="aspect-ratio:1/1; width:100%;">
+      <img src="images/joselia-neves.jpg" alt="Josélia Neves">
+    </div>
+    <div>
+      <div class="eyebrow" style="color:var(--green);">Audiodescrição &amp; prompts</div>
+      <blockquote class="pull" style="font-size:68px; max-width:18ch; margin-top:24px; color:var(--paper);">
+        Sempre que alguém descreve alguma coisa verbalmente estará a fazer <span class="accent-g">audiodescrição.</span>
+        <cite style="color:rgba(245,247,245,.7);">Josélia Neves · pesquisadora em audiodescrição</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+
+<!-- 09 · DIVIDER — DA AUDIODESCRIÇÃO AO PROMPT -->
+<section class="slide dark" data-screen-label="09 Capítulo 01">
+  <div class="green-glow" style="right:-180px; bottom:-220px; width:840px; height:840px; opacity:0.55;"></div>
+
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy-negative.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next-negative.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta" style="color:rgba(245,247,245,.6);">capítulo 01 de 03</span>
+  </div>
+
+  <div class="body" style="top:180px; bottom:88px; display:grid; grid-template-columns: 7fr 5fr; gap:80px; align-items:center; z-index:2;">
+    <div>
+      <div class="eyebrow" style="color:var(--green); margin-bottom:36px;">Capítulo 01</div>
+      <h1 class="hero" style="font-size:140px; max-width:13ch;">
+        <em>Da audiodescrição</em><br>
+        ao <span class="b">prompt.</span>
+      </h1>
+      <p class="lead" style="margin-top:44px; color:rgba(245,247,245,.85); max-width:34ch; font-size:27px;">
+        A audiodescrição transforma imagens em palavras para quem não enxerga. No guia <em>Imagens que se ouvem</em>, <b style="color:var(--paper);">Josélia Neves</b> sistematizou essa arte em sete técnicas. São elas que adaptamos hoje como <b style="color:var(--paper);">manual para escrever prompts visuais</b>.
+      </p>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:18px; align-items:center;">
+      <img src="images/livro-joselia.jpg" alt="Capa do livro Imagens que se ouvem, de Josélia Neves" style="max-height:600px; width:auto; border-radius:8px; box-shadow:0 30px 70px -25px rgba(0,0,0,0.7);">
+      <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(245,247,245,.6); text-align:center; line-height:1.7;">
+        Imagens que se ouvem · Guia de Audiodescrição<br>INR · Instituto Politécnico de Leiria
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 10 · TÉCNICA 01 · CLAREZA -->
+<section class="slide cream" data-screen-label="10 Técnica 01 Clareza">
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta">10 · técnica 01 / 07</span>
+  </div>
+
+  <div class="body" style="top:160px; bottom:64px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:48px; margin-bottom:24px;">
+      <div>
+        <div class="eyebrow">Técnica 01 de 07</div>
+        <h2 class="section" style="font-size:58px;">Clareza e <span class="b">objetividade.</span></h2>
+      </div>
+      <div style="max-width:34ch; text-align:right; font-family:var(--font-display); font-style:italic; font-weight:300; font-size:24px; color:var(--slate-500); line-height:1.35;">
+        Descrever o essencial de forma simples e sem adjetivos vagos.
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px;">
+      <figure style="margin:0;">
+        <div class="img-well" style="aspect-ratio:4/3; width:100%; position:relative;">
+          <img src="images/casa-solto.png" alt="Casa moderna genérica">
+          <span style="position:absolute; top:14px; left:14px; z-index:2; font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:700; padding:6px 14px; border-radius:999px; background:rgba(11,13,16,0.72); color:var(--paper);">Solto</span>
+        </div>
+        <figcaption style="font-size:19px; color:var(--slate-500); line-height:1.4; margin-top:16px;">"Faça uma imagem bonita de uma casa."</figcaption>
+      </figure>
+      <figure style="margin:0;">
+        <div class="img-well" style="aspect-ratio:4/3; width:100%; position:relative; box-shadow:0 0 0 3px var(--green);">
+          <img src="images/casa-audio.png" alt="Casa de pedra com jardim florido">
+          <span style="position:absolute; top:14px; left:14px; z-index:2; font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:700; padding:6px 14px; border-radius:999px; background:var(--green); color:var(--ink);">Audiodescritivo</span>
+        </div>
+        <figcaption style="font-size:19px; color:var(--slate); line-height:1.4; margin-top:16px;">"Casa de pedra cinza, dois andares, telhado vermelho e janelas brancas, ao lado de um jardim com flores coloridas."</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<!-- 11 · TÉCNICA 02 · ESTRUTURA NARRATIVA -->
+<section class="slide" data-screen-label="11 Técnica 02 Estrutura narrativa">
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta">11 · técnica 02 / 07</span>
+  </div>
+
+  <div class="body" style="top:160px; bottom:64px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:48px; margin-bottom:24px;">
+      <div>
+        <div class="eyebrow">Técnica 02 de 07</div>
+        <h2 class="section" style="font-size:58px;">Estrutura <span class="b">narrativa.</span></h2>
+      </div>
+      <div style="max-width:34ch; text-align:right; font-family:var(--font-display); font-style:italic; font-weight:300; font-size:24px; color:var(--slate-500); line-height:1.35;">
+        Toda imagem conta uma história: quem, o quê, onde, quando.
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px;">
+      <figure style="margin:0;">
+        <div class="img-well" style="aspect-ratio:4/3; width:100%; position:relative;">
+          <img src="images/mulher-solto.png" alt="Mulher lendo">
+          <span style="position:absolute; top:14px; left:14px; z-index:2; font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:700; padding:6px 14px; border-radius:999px; background:rgba(11,13,16,0.72); color:var(--paper);">Solto</span>
+        </div>
+        <figcaption style="font-size:19px; color:var(--slate-500); line-height:1.4; margin-top:16px;">"Mulher lendo."</figcaption>
+      </figure>
+      <figure style="margin:0;">
+        <div class="img-well" style="aspect-ratio:4/3; width:100%; position:relative; box-shadow:0 0 0 3px var(--green);">
+          <img src="images/idosa-audio.png" alt="Idosa lendo à mesa sob luz natural">
+          <span style="position:absolute; top:14px; left:14px; z-index:2; font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:700; padding:6px 14px; border-radius:999px; background:var(--green); color:var(--ink);">Audiodescritivo</span>
+        </div>
+        <figcaption style="font-size:19px; color:var(--slate); line-height:1.4; margin-top:16px;">"Mulher de 75 anos, cabelos brancos, sentada à mesa de madeira, debruçada sobre um livro aberto numa sala iluminada por luz natural."</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<!-- 12 · TÉCNICA 03 · SELEÇÃO DO ESSENCIAL -->
+<section class="slide cream" data-screen-label="12 Técnica 03 Seleção do essencial">
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta">12 · técnica 03 / 07</span>
+  </div>
+
+  <div class="body" style="top:160px; bottom:64px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:48px; margin-bottom:24px;">
+      <div>
+        <div class="eyebrow">Técnica 03 de 07</div>
+        <h2 class="section" style="font-size:58px;">Seleção do <span class="b">essencial.</span></h2>
+      </div>
+      <div style="max-width:34ch; text-align:right; font-family:var(--font-display); font-style:italic; font-weight:300; font-size:24px; color:var(--slate-500); line-height:1.35;">
+        Não listar tudo, mas o que orienta o olhar e dá sentido.
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px;">
+      <figure style="margin:0;">
+        <div class="img-well" style="aspect-ratio:4/3; width:100%; position:relative;">
+          <img src="images/quarto-solto.png" alt="Quarto cheio de coisas">
+          <span style="position:absolute; top:14px; left:14px; z-index:2; font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:700; padding:6px 14px; border-radius:999px; background:rgba(11,13,16,0.72); color:var(--paper);">Solto</span>
+        </div>
+        <figcaption style="font-size:19px; color:var(--slate-500); line-height:1.4; margin-top:16px;">"Um quarto cheio de coisas."</figcaption>
+      </figure>
+      <figure style="margin:0;">
+        <div class="img-well" style="aspect-ratio:4/3; width:100%; position:relative; box-shadow:0 0 0 3px var(--green);">
+          <img src="images/quarto-audio.png" alt="Quarto com cama, estante e janela ao fundo">
+          <span style="position:absolute; top:14px; left:14px; z-index:2; font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:700; padding:6px 14px; border-radius:999px; background:var(--green); color:var(--ink);">Audiodescritivo</span>
+        </div>
+        <figcaption style="font-size:19px; color:var(--slate); line-height:1.4; margin-top:16px;">"Quarto pequeno com cama desarrumada no canto, estante alta com livros à direita e janela aberta ao fundo."</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<!-- 13 · TÉCNICA 04 · MOSTRAR VS. CONTAR -->
+<section class="slide" data-screen-label="13 Técnica 04 Mostrar vs contar">
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta">13 · técnica 04 / 07</span>
+  </div>
+
+  <div class="body" style="top:160px; bottom:64px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:48px; margin-bottom:24px;">
+      <div>
+        <div class="eyebrow">Técnica 04 de 07</div>
+        <h2 class="section" style="font-size:58px;">Mostrar <em>vs.</em> <span class="b">contar.</span></h2>
+      </div>
+      <div style="max-width:34ch; text-align:right; font-family:var(--font-display); font-style:italic; font-weight:300; font-size:24px; color:var(--slate-500); line-height:1.35;">
+        A descrição pode ser direta (mostrar) ou integrada (contar).
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px;">
+      <figure style="margin:0;">
+        <div class="img-well" style="aspect-ratio:4/3; width:100%; position:relative;">
+          <img src="images/sombrinha-mostrar.png" alt="Mulher segura uma sombrinha amarela" style="object-position:center top;">
+          <span style="position:absolute; top:14px; left:14px; z-index:2; font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:700; padding:6px 14px; border-radius:999px; background:rgba(11,13,16,0.72); color:var(--paper);">Mostrar</span>
+        </div>
+        <figcaption style="font-size:19px; color:var(--slate-500); line-height:1.4; margin-top:16px;">"Mulher de vestido azul segura uma sombrinha amarela."</figcaption>
+      </figure>
+      <figure style="margin:0;">
+        <div class="img-well" style="aspect-ratio:4/3; width:100%; position:relative; box-shadow:0 0 0 3px var(--green);">
+          <img src="images/sombrinha-contar.png" alt="Mulher caminha sob o sol com a sombrinha amarela" style="object-position:center top;">
+          <span style="position:absolute; top:14px; left:14px; z-index:2; font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:700; padding:6px 14px; border-radius:999px; background:var(--green); color:var(--ink);">Contar</span>
+        </div>
+        <figcaption style="font-size:19px; color:var(--slate); line-height:1.4; margin-top:16px;">"Mulher de vestido azul caminha devagar pela rua, segurando uma sombrinha amarela contra o sol."</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<!-- 14 · TÉCNICA 05 · LINGUAGEM SENSORIAL -->
+<section class="slide cream" data-screen-label="14 Técnica 05 Linguagem sensorial">
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta">14 · técnica 05 / 07</span>
+  </div>
+
+  <div class="body" style="top:160px; bottom:64px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:48px; margin-bottom:24px;">
+      <div>
+        <div class="eyebrow">Técnica 05 de 07</div>
+        <h2 class="section" style="font-size:58px;">Linguagem precisa e <span class="b">sensorial.</span></h2>
+      </div>
+      <div style="max-width:34ch; text-align:right; font-family:var(--font-display); font-style:italic; font-weight:300; font-size:24px; color:var(--slate-500); line-height:1.35;">
+        Usar verbos de ação, cores, texturas e posições.
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px;">
+      <figure style="margin:0;">
+        <div class="img-well" style="aspect-ratio:4/3; width:100%; position:relative;">
+          <img src="images/cachorro-solto.png" alt="Cachorro brincando no parque">
+          <span style="position:absolute; top:14px; left:14px; z-index:2; font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:700; padding:6px 14px; border-radius:999px; background:rgba(11,13,16,0.72); color:var(--paper);">Solto</span>
+        </div>
+        <figcaption style="font-size:19px; color:var(--slate-500); line-height:1.4; margin-top:16px;">"Cachorro brincando no parque."</figcaption>
+      </figure>
+      <figure style="margin:0;">
+        <div class="img-well" style="aspect-ratio:4/3; width:100%; position:relative; box-shadow:0 0 0 3px var(--green);">
+          <img src="images/cachorro-audio.png" alt="Cachorro marrom corre atrás de uma bola vermelha">
+          <span style="position:absolute; top:14px; left:14px; z-index:2; font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:700; padding:6px 14px; border-radius:999px; background:var(--green); color:var(--ink);">Audiodescritivo</span>
+        </div>
+        <figcaption style="font-size:19px; color:var(--slate); line-height:1.4; margin-top:16px;">"Cachorro marrom corre pela grama verde do parque, língua de fora, saltando atrás de uma bola vermelha."</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<!-- 15 · TÉCNICA 06 · EXPRESSIVIDADE -->
+<section class="slide" data-screen-label="15 Técnica 06 Expressividade">
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta">15 · técnica 06 / 07</span>
+  </div>
+
+  <div class="body" style="top:160px; bottom:64px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:48px; margin-bottom:24px;">
+      <div>
+        <div class="eyebrow">Técnica 06 de 07</div>
+        <h2 class="section" style="font-size:58px;">Expressividade <span class="b">equilibrada.</span></h2>
+      </div>
+      <div style="max-width:34ch; text-align:right; font-family:var(--font-display); font-style:italic; font-weight:300; font-size:24px; color:var(--slate-500); line-height:1.35;">
+        Trazer riqueza estética sem impor opinião.
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px;">
+      <figure style="margin:0;">
+        <div class="img-well" style="aspect-ratio:4/3; width:100%; position:relative;">
+          <img src="images/porsol-solto.png" alt="Pôr do sol genérico">
+          <span style="position:absolute; top:14px; left:14px; z-index:2; font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:700; padding:6px 14px; border-radius:999px; background:rgba(11,13,16,0.72); color:var(--paper);">Solto</span>
+        </div>
+        <figcaption style="font-size:19px; color:var(--slate-500); line-height:1.4; margin-top:16px;">"Um pôr do sol lindo."</figcaption>
+      </figure>
+      <figure style="margin:0;">
+        <div class="img-well" style="aspect-ratio:4/3; width:100%; position:relative; box-shadow:0 0 0 3px var(--green);">
+          <img src="images/porsol-audio.png" alt="Sol descendo atrás das montanhas, refletido num lago">
+          <span style="position:absolute; top:14px; left:14px; z-index:2; font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:700; padding:6px 14px; border-radius:999px; background:var(--green); color:var(--ink);">Audiodescritivo</span>
+        </div>
+        <figcaption style="font-size:19px; color:var(--slate); line-height:1.4; margin-top:16px;">"O sol desce atrás das montanhas, tingindo o céu de laranja e roxo, refletido em um lago calmo."</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<!-- 16 · TÉCNICA 07 · INCLUSÃO -->
+<section class="slide ink" data-screen-label="16 Técnica 07 Inclusão">
+  <div class="green-glow" style="right:-180px; top:-160px; width:760px; height:760px; opacity:0.5;"></div>
+
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy-negative.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next-negative.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta" style="color:rgba(245,247,245,.6);">16 · técnica 07 / 07</span>
+  </div>
+
+  <div class="body" style="top:160px; bottom:64px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:48px; margin-bottom:24px;">
+      <div>
+        <div class="eyebrow" style="color:var(--green);">Técnica 07 de 07</div>
+        <h2 class="section" style="font-size:58px; color:var(--paper);">Inclusão e <span class="b">acessibilidade.</span></h2>
+      </div>
+      <div style="max-width:34ch; text-align:right; font-family:var(--font-display); font-style:italic; font-weight:300; font-size:24px; color:rgba(245,247,245,.7); line-height:1.35;">
+        Que qualquer pessoa compreenda a cena, mesmo sem ver.
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px;">
+      <figure style="margin:0;">
+        <div class="img-well" style="aspect-ratio:4/3; width:100%; position:relative;">
+          <img src="images/turma-solto.png" alt="Turma feliz genérica">
+          <span style="position:absolute; top:14px; left:14px; z-index:2; font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:700; padding:6px 14px; border-radius:999px; background:rgba(245,247,245,0.92); color:var(--ink);">Solto</span>
+        </div>
+        <figcaption style="font-size:19px; color:rgba(245,247,245,.6); line-height:1.4; margin-top:16px;">"Turma feliz."</figcaption>
+      </figure>
+      <figure style="margin:0;">
+        <div class="img-well" style="aspect-ratio:4/3; width:100%; position:relative; box-shadow:0 0 0 3px var(--green);">
+          <img src="images/turma-audio.png" alt="Crianças de mãos dadas em roda no pátio da escola">
+          <span style="position:absolute; top:14px; left:14px; z-index:2; font-family:var(--font-mono); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:700; padding:6px 14px; border-radius:999px; background:var(--green); color:var(--ink);">Audiodescritivo</span>
+        </div>
+        <figcaption style="font-size:19px; color:var(--paper); line-height:1.4; margin-top:16px;">"Grupo de crianças de idades diferentes, sorrindo e de mãos dadas em roda, no pátio da escola."</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<!-- 17 · DIVIDER — OS 6 PILARES -->
+<section class="slide ink" data-screen-label="17 Capítulo 02">
+  <img src="assets/pyramids.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.5;">
+  <div style="position:absolute;inset:0;background:linear-gradient(135deg, rgba(11,13,16,0.55) 0%, rgba(11,13,16,0.2) 55%, rgba(11,13,16,0.5) 100%);"></div>
+  <div class="green-glow" style="right:-180px; top:-120px; width:760px; height:760px; opacity:0.7;"></div>
+
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy-negative.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next-negative.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta" style="color:rgba(245,247,245,.65);">capítulo 02 de 03</span>
+  </div>
+
+  <div class="body center" style="position:relative; z-index:2;">
+    <div class="eyebrow" style="color:var(--green);">Capítulo 02</div>
+    <h1 class="hero" style="font-size:200px; max-width:14ch; color:var(--paper);">
+      Os <span class="b">6 pilares</span><br>
+      <em>do prompt</em> visual.
+    </h1>
+    <p class="lead" style="margin-top:48px; color:rgba(245,247,245,.85); max-width:30ch; font-size:30px;">
+      Uma estrutura para sair do achismo e <b style="color:var(--paper);">construir a cena</b>, camada por camada.
+    </p>
+  </div>
+</section>
+
+
+<!-- 18 · OS 6 PILARES — GRID -->
+<section class="slide cream" data-screen-label="18 Os 6 pilares">
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta">18 · estrutura do prompt visual</span>
+  </div>
+
+  <div class="body" style="top:180px; bottom:64px;">
+    <div class="eyebrow">Uma estrutura para um bom prompt</div>
+    <h2 class="section" style="max-width:24ch; margin-bottom:40px;">
+      Seis camadas, <span class="b">uma cena.</span>
+    </h2>
+
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:22px;">
+
+      <div class="card" style="padding:30px 32px; gap:12px;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span style="width:40px; height:40px; border-radius:50%; background:var(--green); color:var(--ink); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:800; font-size:20px;">1</span>
+          <h3 class="card-t" style="font-size:26px;">Afirmação inicial</h3>
+        </div>
+        <p style="font-size:18px; color:var(--slate-500); line-height:1.45;">O que é? Que <b>tipo de imagem</b> estamos a gerar?</p>
+      </div>
+
+      <div class="card" style="padding:30px 32px; gap:12px;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span style="width:40px; height:40px; border-radius:50%; background:var(--green); color:var(--ink); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:800; font-size:20px;">2</span>
+          <h3 class="card-t" style="font-size:26px;">Foco principal</h3>
+        </div>
+        <p style="font-size:18px; color:var(--slate-500); line-height:1.45;">Quem é? <b>Quem ou o que</b> estamos a retratar?</p>
+      </div>
+
+      <div class="card" style="padding:30px 32px; gap:12px;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span style="width:40px; height:40px; border-radius:50%; background:var(--green); color:var(--ink); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:800; font-size:20px;">3</span>
+          <h3 class="card-t" style="font-size:26px;">Cenário e contexto</h3>
+        </div>
+        <p style="font-size:18px; color:var(--slate-500); line-height:1.45;">Onde estamos? Em que contexto? <b>O que está a acontecer?</b></p>
+      </div>
+
+      <div class="card" style="padding:30px 32px; gap:12px;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span style="width:40px; height:40px; border-radius:50%; background:var(--green); color:var(--ink); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:800; font-size:20px;">4</span>
+          <h3 class="card-t" style="font-size:26px;">Luz e cor</h3>
+        </div>
+        <p style="font-size:18px; color:var(--slate-500); line-height:1.45;">Como está o ambiente? <b>Dia ou noite?</b> Tons cinzentos ou colorido?</p>
+      </div>
+
+      <div class="card" style="padding:30px 32px; gap:12px;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span style="width:40px; height:40px; border-radius:50%; background:var(--green); color:var(--ink); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:800; font-size:20px;">5</span>
+          <h3 class="card-t" style="font-size:26px;">Composição e enquadramento</h3>
+        </div>
+        <p style="font-size:18px; color:var(--slate-500); line-height:1.45;">Como estão <b>distribuídos os elementos</b> e suas proporções?</p>
+      </div>
+
+      <div class="card" style="padding:30px 32px; gap:12px; background:var(--ink); border-color:var(--ink);">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span style="width:40px; height:40px; border-radius:50%; background:var(--green); color:var(--ink); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:800; font-size:20px;">6</span>
+          <h3 class="card-t" style="font-size:26px; color:var(--paper);">Sensorial</h3>
+        </div>
+        <p style="font-size:18px; color:rgba(245,247,245,.72); line-height:1.45;">O que sentimos ao ver? Qual é o <b style="color:var(--green);">tom ou a atmosfera</b> da imagem?</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- 19 · EXEMPLO APLICADO — BOLO-REI -->
+<section class="slide" data-screen-label="19 Exemplo aplicado Bolo-Rei">
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta">19 · os 6 pilares na prática</span>
+  </div>
+
+  <div class="body" style="top:180px; bottom:72px; display:grid; grid-template-columns: 7fr 5fr; gap:64px; align-items:center;">
+
+    <div>
+      <div class="eyebrow">Os 6 pilares na prática</div>
+      <h2 class="section" style="font-size:64px; max-width:18ch; margin-bottom:28px;">
+        Um prompt, <span class="b">desmontado.</span>
+      </h2>
+      <p class="lead" style="color:var(--slate-500); font-size:21px; max-width:32em; margin-bottom:26px;">
+        Veja como cada pilar aparece numa descrição publicitária real de um <b>Bolo-Rei</b> de Natal.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; gap:12px; align-items:baseline;"><span style="font-family:var(--font-mono); font-size:12px; color:var(--ink); background:var(--green); padding:2px 8px; border-radius:4px; font-weight:600;">1·2</span><span style="font-size:18px; color:var(--slate-500);"><b>Afirmação + Foco:</b> "Fotografia publicitária de um Bolo-Rei tradicional português."</span></div>
+        <div style="display:flex; gap:12px; align-items:baseline;"><span style="font-family:var(--font-mono); font-size:12px; color:var(--ink); background:var(--green); padding:2px 8px; border-radius:4px; font-weight:600;">3</span><span style="font-size:18px; color:var(--slate-500);"><b>Cenário:</b> "no centro de uma mesa de Natal decorada."</span></div>
+        <div style="display:flex; gap:12px; align-items:baseline;"><span style="font-family:var(--font-mono); font-size:12px; color:var(--ink); background:var(--green); padding:2px 8px; border-radius:4px; font-weight:600;">4</span><span style="font-size:18px; color:var(--slate-500);"><b>Luz e cor:</b> "luz quente e acolhedora, ambiente festivo."</span></div>
+        <div style="display:flex; gap:12px; align-items:baseline;"><span style="font-family:var(--font-mono); font-size:12px; color:var(--ink); background:var(--green); padding:2px 8px; border-radius:4px; font-weight:600;">5</span><span style="font-size:18px; color:var(--slate-500);"><b>Composição:</b> "ao fundo, desfocado; produto como protagonista; 16:9."</span></div>
+        <div style="display:flex; gap:12px; align-items:baseline;"><span style="font-family:var(--font-mono); font-size:12px; color:var(--ink); background:var(--green); padding:2px 8px; border-radius:4px; font-weight:600;">6</span><span style="font-size:18px; color:var(--slate-500);"><b>Sensorial:</b> "tradição, partilha e espírito natalino."</span></div>
+      </div>
+    </div>
+
+    <!-- Prompt card -->
+    <div style="background:var(--ink); border-radius:18px; padding:32px 34px; box-shadow:0 24px 60px -30px rgba(11,13,16,0.5);">
+      <div style="display:flex; align-items:center; gap:10px; padding-bottom:16px; border-bottom:1px solid var(--slate-800); margin-bottom:18px;">
+        <div style="width:8px; height:8px; border-radius:50%; background:var(--green);"></div>
+        <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.24em; text-transform:uppercase; color:rgba(245,247,245,.55); font-weight:600;">prompt · imagem 16:9</div>
+      </div>
+      <p style="font-family:var(--font-mono); font-size:16px; line-height:1.6; color:var(--paper);">
+        <span style="background:rgba(204,252,0,.22); color:var(--paper);">Fotografia publicitária de um Bolo-Rei tradicional português</span>, inteiro e com uma fatia cortada, <span style="background:rgba(204,252,0,.14);">colocado no centro de uma mesa de Natal decorada</span>. O bolo apresenta cobertura brilhante com frutas cristalizadas coloridas e frutos secos, polvilhado com açúcar em pó. <span style="background:rgba(204,252,0,.14);">A cena é iluminada com luz quente e acolhedora</span>, transmitindo ambiente festivo. Ao fundo, desfocado, surgem decorações natalícias. Uma fatia está num prato de porcelana ao lado de uma xícara de chá fumegante. <span style="background:rgba(204,252,0,.14);">A imagem transmite tradição, partilha e espírito natalino</span>, com o produto como protagonista. <b style="color:var(--green);">Imagem em proporção 16:9.</b>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- 20 · RESULTADO — BOLO-REI (FOTO) -->
+<section class="slide ink" data-screen-label="20 Resultado Bolo-Rei">
+  <img src="images/bolo-rei.png" alt="Bolo-Rei tradicional português gerado por IA" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+  <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,13,16,0.45) 0%, rgba(11,13,16,0) 22%, rgba(11,13,16,0) 58%, rgba(11,13,16,0.74) 100%);"></div>
+
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy-negative.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next-negative.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta" style="color:rgba(245,247,245,.78);">20 · o resultado</span>
+  </div>
+
+  <div style="position:absolute; left:80px; bottom:64px; z-index:2; max-width:62ch;">
+    <div class="eyebrow" style="color:var(--green);">O resultado</div>
+    <div style="font-family:var(--font-display); font-style:italic; font-weight:300; font-size:32px; color:var(--paper); margin-top:6px;">
+      Bolo-Rei gerado a partir do prompt dos 6 pilares · proporção 16:9
+    </div>
+  </div>
+</section>
+
+
+<!-- 21 · DIVIDER — MÃOS À OBRA -->
+<section class="slide ink" data-screen-label="21 Capítulo 03">
+  <img src="assets/pyramids-close.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.55;">
+  <div style="position:absolute;inset:0;background:linear-gradient(135deg, rgba(11,13,16,0.5) 0%, rgba(11,13,16,0.2) 55%, rgba(11,13,16,0.5) 100%);"></div>
+  <div class="green-glow" style="left:-200px; bottom:-200px; width:900px; height:900px; opacity:0.7;"></div>
+
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy-negative.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next-negative.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta" style="color:rgba(245,247,245,.6);">capítulo 03 de 03</span>
+  </div>
+
+  <div class="body center" style="position:relative; z-index:2;">
+    <div class="eyebrow" style="color:var(--green); margin-bottom:48px;">Capítulo 03</div>
+    <h1 class="hero" style="font-size:220px; max-width:12ch; color:var(--paper);">
+      Mãos<br>
+      <em>à </em><span class="b">obra.</span>
+    </h1>
+  </div>
+</section>
+
+
+<!-- 22 · DESAFIO IMAGEM -->
+<section class="slide cream" data-screen-label="22 Desafio Imagem">
+  <div class="chrome-top">
+    <div class="brand-lockup">
+      <img src="assets/matter-academy.png" class="logo" alt="Matter Academy">
+      <span class="divider"></span>
+      <img src="assets/ai-next.png" class="logo" alt="AI Next">
+    </div>
+    <span class="meta">22 · desafio imagem</span>
+  </div>
+
+  <div class="body" style="top:180px; bottom:88px;">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:48px; margin-bottom:48px;">
+      <div>
+        <div class="eyebrow">Mão na massa</div>
+        <h1 class="title" style="margin-bottom:14px; font-size:80px; line-height:0.95;">
+          Desafio<br>
+          <span class="b">Imagem.</span>
+        </h1>
+      </div>
+      <div style="text-align:right; max-width:32ch;">
+        <div style="font-family:var(--font-mono); font-size:12px; letter-spacing:0.22em; text-transform:uppercase; color:var(--slate-400); margin-bottom:8px;">Em 3 passos</div>
+        <div style="font-family:var(--font-display); font-style:italic; font-weight:300; font-size:22px; color:var(--slate-500); line-height:1.35;">
+          Crie uma imagem útil e<br>avalie seu próprio prompt.
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:24px;">
+
+      <!-- Passo 01 -->
+      <div style="background:var(--white); border:1px solid var(--slate-100); border-radius:16px; padding:34px 34px; display:flex; flex-direction:column; gap:16px;">
+        <div style="font-family:var(--font-display); font-weight:200; font-size:88px; line-height:0.85; color:var(--slate-300); letter-spacing:-0.05em;">01</div>
+        <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.24em; text-transform:uppercase; color:var(--slate-400); font-weight:700;">Passo 01</div>
+        <h3 class="card-t" style="font-size:28px;">Defina a necessidade</h3>
+        <p style="font-size:18px; color:var(--slate-500); line-height:1.5;">Pense em uma imagem que você precisaria para ilustrar uma <b>apresentação, relatório ou post</b> de redes sociais.</p>
+      </div>
+
+      <!-- Passo 02 — accent -->
+      <div style="background:var(--green); border:1px solid var(--green); border-radius:16px; padding:34px 34px; display:flex; flex-direction:column; gap:16px; box-shadow:0 18px 40px -22px rgba(204,252,0,0.55);">
+        <div style="font-family:var(--font-display); font-weight:200; font-size:88px; line-height:0.85; color:var(--ink); letter-spacing:-0.05em;">02</div>
+        <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.24em; text-transform:uppercase; color:var(--ink); font-weight:700; opacity:0.72;">Passo 02</div>
+        <h3 class="card-t" style="font-size:28px; color:var(--ink);">Crie com a estrutura</h3>
+        <p style="font-size:18px; color:var(--ink); opacity:0.82; line-height:1.5;">Gere a imagem com IA aplicando os <b style="color:var(--ink);">6 pilares</b> do prompt visual ensinados hoje.</p>
+      </div>
+
+      <!-- Passo 03 -->
+      <div style="background:var(--white); border:1px solid var(--slate-100); border-radius:16px; padding:34px 34px; display:flex; flex-direction:column; gap:16px; position:relative;">
+        <div style="position:absolute; top:22px; right:24px; font-family:var(--font-mono); font-size:10px; letter-spacing:0.24em; text-transform:uppercase; color:var(--slate-400); font-weight:700;">Entrega ✓</div>
+        <div style="font-family:var(--font-display); font-weight:200; font-size:88px; line-height:0.85; color:var(--slate); letter-spacing:-0.05em;">03</div>
+        <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.24em; text-transform:uppercase; color:var(--slate-400); font-weight:700;">Passo 03</div>
+        <h3 class="card-t" style="font-size:28px;">Avalie seu prompt</h3>
+        <p style="font-size:18px; color:var(--slate-500); line-height:1.5;">Use o <b>GPT Prompt Visual Master</b> para avaliar a qualidade do seu prompt e refinar o resultado.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- 23 · ENCERRAMENTO -->
+<section class="slide ink" data-screen-label="23 Encerramento">
+  <div class="green-glow" style="right:-220px; top:-120px; width:960px; height:960px;"></div>
+
+  <div class="chrome-top">
+    <div class="brand-lockup" style="gap:32px;">
+      <img src="assets/matter-academy-negative.png" class="logo" alt="Matter Academy" style="height:88px;">
+      <span class="divider" style="height:64px;"></span>
+      <img src="assets/ai-next-negative.png" class="logo" alt="AI Next" style="height:88px;">
+    </div>
+  </div>
+
+  <div class="body between" style="top:200px; bottom:160px;">
+    <div>
+      <div class="eyebrow" style="color:var(--green);">Aula 07 · concluída</div>
+      <h1 class="hero" style="margin-top:40px; font-size:200px; max-width:14ch;">
+        <em>Descreva</em><br>
+        e a IA<br>
+        <span class="g">cria.</span>
+      </h1>
+    </div>
+  </div>
+</section>
+
+</deck-stage>
+
+
+<!-- ── Tweaks panel ───────────────────────────────────────────────── -->
+<div id="tweaks-panel">
+  <h4>Tweaks</h4>
+  <div class="tweak">
+    <label>Cor de destaque</label>
+    <select id="tw-accent">
+      <option value="#CCFC00">Verde Matter (padrão)</option>
+      <option value="#F2B441">Âmbar</option>
+      <option value="#4E7DC4">Azul</option>
+      <option value="#E0523C">Coral</option>
+    </select>
+  </div>
+  <div class="tweak">
+    <label>Numeração de rodapé</label>
+    <select id="tw-footer">
+      <option value="full">Página X / 23 (padrão)</option>
+      <option value="minimal">Só número atual</option>
+      <option value="hidden">Ocultar</option>
+    </select>
+  </div>
+  <div class="tweak">
+    <label>Rótulo da turma (rodapé)</label>
+    <input type="text" id="tw-cohort" placeholder="ex: Turma Abril 2026">
+  </div>
+  <div class="btn-row">
+    <button id="tw-reset">Reset</button>
+  </div>
+</div>
+
+<script>
+// ── Edit mode protocol ─────────────────────────────────────────────
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "#CCFC00",
+  "footer": "full",
+  "cohort": ""
+}/*EDITMODE-END*/;
+
+let tweakState = { ...TWEAK_DEFAULTS };
+
+function applyTweaks(state) {
+  document.documentElement.style.setProperty('--green', state.accent);
+  // Footer variant
+  document.querySelectorAll('.chrome-bot .page').forEach((el, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    const total = document.querySelectorAll('.chrome-bot .page').length;
+    if (state.footer === 'minimal') el.textContent = n;
+    else if (state.footer === 'hidden') el.style.display = 'none';
+    else { el.textContent = `${n} / ${String(total).padStart(2,'0')}`; el.style.display = ''; }
+  });
+  // Cohort label
+  document.querySelectorAll('.chrome-bot .brand').forEach(el => {
+    // preserve original if not yet captured
+    if (!el.dataset.orig) el.dataset.orig = el.innerHTML;
+    if (state.cohort && state.cohort.trim()) {
+      el.innerHTML = el.dataset.orig + ` &middot; ${state.cohort}`;
+    } else {
+      el.innerHTML = el.dataset.orig;
+    }
+  });
+}
+
+function bindTweakInputs() {
+  const a = document.getElementById('tw-accent');
+  const f = document.getElementById('tw-footer');
+  const c = document.getElementById('tw-cohort');
+  a.value = tweakState.accent;
+  f.value = tweakState.footer;
+  c.value = tweakState.cohort;
+  a.addEventListener('change', () => { tweakState.accent = a.value; applyTweaks(tweakState); persist(); });
+  f.addEventListener('change', () => { tweakState.footer = f.value; applyTweaks(tweakState); persist(); });
+  c.addEventListener('input', () => { tweakState.cohort = c.value; applyTweaks(tweakState); persist(); });
+  document.getElementById('tw-reset').addEventListener('click', () => {
+    tweakState = { ...TWEAK_DEFAULTS };
+    bindTweakInputs();
+    applyTweaks(tweakState);
+    persist();
+  });
+}
+
+function persist() {
+  try {
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: tweakState }, '*');
+  } catch(e) {}
+}
+
+// Register listener BEFORE announcing availability
+window.addEventListener('message', (e) => {
+  if (!e.data || typeof e.data !== 'object') return;
+  if (e.data.type === '__activate_edit_mode') {
+    document.getElementById('tweaks-panel').classList.add('active');
+  } else if (e.data.type === '__deactivate_edit_mode') {
+    document.getElementById('tweaks-panel').classList.remove('active');
+  }
+});
+bindTweakInputs();
+applyTweaks(tweakState);
+window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+</script>
+
+<script type="application/json" id="speaker-notes">
+[]
+</script>
+
+</body>
+</html>
